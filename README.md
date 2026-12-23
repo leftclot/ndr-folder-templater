@@ -1,6 +1,7 @@
 # ndr Folder Templater
 
-Create the same folder structure anywhere, in one click. Free, offline, for Windows 11 and macOS.
+A lightweight and free one-click folder creator with customizable folder structure. For Windows 11 and macOS.
+Also available as app files on 🟪 https://leftclot.gumroad.com/
 
 ![Dark mode](docs/dark.png)
 
