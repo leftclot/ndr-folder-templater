@@ -1,0 +1,67 @@
+{
+  "name": "ndr-folder-templater",
+  "productName": "ndr Folder Templater",
+  "version": "1.3.1",
+  "description": "Create the same folder structure anywhere, from templates you edit.",
+  "author": "leftclot",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "check-app": "node scripts/check-app.js",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.leftclot.ndrfoldertemplater",
+    "artifactName": "ndr-Folder-Templater-${version}-${os}.${ext}",
+    "files": [
+      "src/**/*"
+    ],
+    "electronLanguages": [
+      "en",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  }
+}

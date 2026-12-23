@@ -1,0 +1,172 @@
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('fonts/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('fonts/familjen-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+/* Each mode uses three colours and no tints: grey, cream and an accent.
+   The accent is deeper in light mode so that accent text stays readable on cream. */
+:root {
+  --grey: #242628;
+  --cream: #f4ecdb;
+  --accent: #13735f;
+
+  --bg: var(--cream);
+  --fg: var(--grey);
+  --line: 1.5px solid var(--fg);
+}
+:root[data-theme='dark'] {
+  --accent: #2fa58e;
+  --bg: var(--grey);
+  --fg: var(--cream);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.45 'Familjen Grotesk', 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+button, input { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; }
+button { cursor: pointer; }
+input { user-select: text; }
+::placeholder { color: var(--fg); opacity: 1; font-style: italic; }
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.plain { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.plain:hover { text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+
+/* Templates are the tabs of a folder; the selected one joins the coloured edge of the sheet. */
+header { display: flex; align-items: flex-end; gap: 20px; }
+header .plain { padding-bottom: 10px; white-space: nowrap; }
+#theme { margin-left: auto; }
+#tabs { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 5px 0 0 5px; margin-left: -5px; }
+#tabs > * {
+  flex: none;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 9px 20px 8px;
+  border: var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+#tabs :focus-visible { outline-offset: -5px; }
+#tabs input { field-sizing: content; min-width: 90px; font-weight: 700; }
+#tabs [aria-selected='true'] { background: var(--accent); color: var(--bg); font-weight: 700; }
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  border: var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  position: relative;
+  padding-top: 10px;
+}
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1.5px auto;
+  height: 10px;
+  background: var(--accent);
+  border: var(--line);
+  border-top-width: 0;
+}
+
+#sheet, #job { overflow-y: auto; scrollbar-color: var(--fg) var(--bg); scrollbar-width: thin; }
+#sheet { padding: 24px 28px; }
+.sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
+#preview-name { flex: 0 0 100%; margin: 0; overflow-wrap: anywhere; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.sheet-head .plain { white-space: nowrap; }
+
+.row { display: flex; align-items: stretch; min-height: 34px; }
+.row .guide { flex: none; width: 26px; margin-left: 9px; margin-right: -9px; border-left: var(--line); }
+.row svg { flex: none; align-self: center; width: 20px; height: 16px; margin-right: 10px; fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.row:focus-within svg { fill: var(--accent); }
+.row input { flex: 1; min-width: 60px; outline: none; }
+.row:focus-within input { box-shadow: inset 0 -1.5px var(--fg); }
+.row button { opacity: 0; margin-left: 14px; white-space: nowrap; }
+.row:hover button, .row:focus-within button { opacity: 1; }
+.problem { margin: 2px 0 8px; padding-left: 10px; border-left: 4px solid var(--accent); font-weight: 700; }
+#add-row { margin-top: 12px; }
+.keys { margin: auto 0 0; padding-top: 24px; font-size: 14px; }
+kbd { font: inherit; font-weight: 700; }
+
+#job { display: flex; flex-direction: column; border-left: var(--line); padding: 28px 24px 24px; }
+#job label { font-weight: 700; margin-bottom: 6px; }
+#choose-location {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+#choose-location:hover { color: var(--fg); }
+#job-name, #location {
+  width: 100%;
+  padding: 10px 12px;
+  border: var(--line);
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#create, #create-subfolders {
+  padding: 13px 16px;
+  border: var(--line);
+  border-radius: 4px;
+  font-size: 19px;
+  font-weight: 700;
+}
+#create { background: var(--accent); color: var(--bg); }
+#create-subfolders { margin-top: 10px; }
+#create:hover, #create-subfolders:hover { background: var(--fg); color: var(--bg); }
+#status:not(:empty) { margin-top: 18px; padding-left: 12px; border-left: 4px solid var(--accent); overflow-wrap: anywhere; }
+#status p { margin: 0 0 6px; }
+
+/* The page behind stays fully visible; dimming it would add extra shades. */
+dialog {
+  width: 400px;
+  padding: 24px;
+  border: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+}
+dialog::backdrop { background: none; }
+dialog h2 { margin: 0 0 18px; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+dialog button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  border: var(--line);
+  border-radius: 4px;
+  font-size: 22px;
+  font-weight: 700;
+}
+dialog button:hover { background: var(--accent); color: var(--bg); }

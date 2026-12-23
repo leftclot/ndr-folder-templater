@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>ndr Folder Templater</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="tabs" role="tablist" aria-label="Templates"></div>
+    <button id="new-template" class="plain">New template</button>
+    <button id="theme" class="plain"></button>
+  </header>
+
+  <main>
+    <section id="sheet" role="tabpanel" aria-label="Template">
+      <div class="sheet-head">
+        <h1 id="preview-name"></h1>
+        <button id="rename-template" class="plain">Rename template</button>
+        <button id="duplicate-template" class="plain">Duplicate template</button>
+        <button id="delete-template" class="plain">Delete template</button>
+      </div>
+      <div id="rows"></div>
+      <button id="add-row" class="plain">Add folder</button>
+    </section>
+
+    <form id="job" novalidate>
+      <label for="job-name">New folder name</label>
+      <input id="job-name" autocomplete="off" spellcheck="false" placeholder="Best Project Yet">
+
+      <button type="button" id="choose-location" title="Choose a folder on this computer">Location</button>
+      <input id="location" aria-label="Location path" autocomplete="off" spellcheck="false" placeholder="Click Location, or paste a path">
+
+      <button id="create">Create Project Folder</button>
+      <button type="button" id="create-subfolders">Create subfolders only</button>
+      <div id="status" role="status"></div>
+      <p class="keys">In the folder list, <kbd>Enter</kbd> adds a folder below. <kbd>Tab</kbd> moves it inside the one above, <kbd>Shift Tab</kbd> moves it back out. <kbd>Esc</kbd> leaves the list.</p>
+    </form>
+  </main>
+
+  <dialog id="exists" aria-labelledby="exists-title">
+    <h2 id="exists-title"></h2>
+    <form method="dialog">
+      <button value="" autofocus>Cancel</button>
+      <button value="overwrite">Create &amp; Overwrite</button>
+      <button value="extend">Create with extension</button>
+    </form>
+  </dialog>
+
+  <script src="template.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
