@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- New logo.
+
 ## 1.3.1
 
 - **Create folders** is now **Create Project Folder**, and **Create subfolders only** creates the template's folders without the parent folder.
