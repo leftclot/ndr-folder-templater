@@ -7,7 +7,7 @@ Also available as app files on 🟪 https://leftclot.gumroad.com/
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/leftclot/ndr-folder-templater/releases/latest).
+Get the latest version from [Releases](https://github.com/nondro/ndr-folder-templater/releases/latest).
 
 | | File | First launch |
 | --- | --- | --- |
